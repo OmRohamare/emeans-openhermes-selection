@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Large artifacts, datasets, models, caches (DO NOT COMMIT)
+data/
+cache/
+checkpoints/
+mlruns/
+mlartifacts/
+*.npy
+*.npz
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.parquet
+*.arrow
+*.jsonl
+*.db
+*.sqlite
+*.sqlite3
+
+# Keep small results metadata / tables / figures tracked if desired, ignore raw large dumps
+results/**/checkpoints/
+results/**/embeddings/
+results/**/adapter_model*
+results/**/manifests/
+results/**/smoke_artifacts/
+results/**/runs/
+mlartifacts/
+
+# Credentials & local config
+.env
+*.pem
+*.key
+secrets.json
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

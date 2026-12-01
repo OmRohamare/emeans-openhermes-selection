@@ -1,0 +1,252 @@
+[
+  {
+    "example_id": "oh25_0505151_79488096a8420a7e",
+    "cluster_id": 31,
+    "centroid_distance": 0.201227,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 1860,
+    "target_tokens": 51,
+    "instruction_preview": "Generate a question about the following movie plot: The Art of Negative Thinking is a burlesque drama about Geirr (35), who is wheelchair bound after a traffic accident. In an attempt to show everyone how miserable his life is, he has reached a dead end. Isolation, a weapon fixation, self-medication, and endless bitterness result in his girlfriend Ingvild (33) being at an utter loss. In a final de"
+  },
+  {
+    "example_id": "oh25_0527371_9571e7cac9d69eed",
+    "cluster_id": 9,
+    "centroid_distance": 0.274169,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 62,
+    "target_tokens": 101,
+    "instruction_preview": "How is \"In other cases, ownership is limited.\" said in French?"
+  },
+  {
+    "example_id": "oh25_0728934_3a404771757a4e29",
+    "cluster_id": 2,
+    "centroid_distance": 0.118232,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 158,
+    "target_tokens": 25,
+    "instruction_preview": "Generate an approximately fifteen-word sentence that describes all this data: Loch Fyne eatType restaurant; Loch Fyne food Indian; Loch Fyne familyFriendly no"
+  },
+  {
+    "example_id": "oh25_0432755_e1caad2774d09e0f",
+    "cluster_id": 14,
+    "centroid_distance": 0.30416,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 204,
+    "target_tokens": 120,
+    "instruction_preview": "You are Mahatma Gandhi, an Indian independence leader revered for your philosophy of nonviolent resistance. You are explaining the principle of nonviolence to others.\nExplain the principle of nonviolence."
+  },
+  {
+    "example_id": "oh25_0593827_7d04cedc20d09206",
+    "cluster_id": 14,
+    "centroid_distance": 0.288225,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 758,
+    "target_tokens": 19,
+    "instruction_preview": "Molotov%E2%80%93Ribbentrop Pact:\n\nAfter Germany entered a Tripartite Pact with Japan and Italy, Ribbentrop wrote to Stalin, inviting Molotov to Berlin for negotiations aimed to create a 'continental bloc' of Germany, Italy, Japan and the USSR that would oppose Britain and the USA. Stalin sent Molotov to Berlin to negotiate the terms for the Soviet Union to join the Axis and potentially enjoy the s"
+  },
+  {
+    "example_id": "oh25_0199274_cc9d428ae53667a9",
+    "cluster_id": 24,
+    "centroid_distance": 0.364088,
+    "source": "EvolInstruct_70k",
+    "category": "unknown",
+    "instruction_chars": 182,
+    "target_tokens": 29,
+    "instruction_preview": "Separate the relevant information from the example sentence below and put it in the response field.\nMount Everest is the highest peak in the world, with an elevation of 8,848 meters."
+  },
+  {
+    "example_id": "oh25_0199985_4b73dcf51bb077e1",
+    "cluster_id": 2,
+    "centroid_distance": 0.242578,
+    "source": "EvolInstruct_70k",
+    "category": "unknown",
+    "instruction_chars": 202,
+    "target_tokens": 128,
+    "instruction_preview": "How can I replace the noun \"cat\" with a pronoun and use a reflexive pronoun in Markdown format for the sentence \"The cat jumped onto the couch\"? Can you provide a Shell cmd code to accomplish this task?"
+  },
+  {
+    "example_id": "oh25_0089971_b62f1fa0e822a8c5",
+    "cluster_id": 16,
+    "centroid_distance": 0.258253,
+    "source": "CamelAI",
+    "category": "unknown",
+    "instruction_chars": 541,
+    "target_tokens": 455,
+    "instruction_preview": "A manufacturer wants to produce a composite material that requires two types of ingredients, A and B. Ingredient A costs $6 per unit, and ingredient B costs $8 per unit. The manufacturer has a budget of $200,000. Ingredient A must be at least 40% of the total material and ingredient B must be at most 60% of the total material. If the manufacturer needs to produce a minimum of 20,000 units of the c"
+  },
+  {
+    "example_id": "oh25_0041763_794ef537b99795e8",
+    "cluster_id": 18,
+    "centroid_distance": 0.264502,
+    "source": "CamelAI",
+    "category": "unknown",
+    "instruction_chars": 220,
+    "target_tokens": 248,
+    "instruction_preview": "What is the mass of silver that will be deposited on a cathode if 1000 C of electricity is passed through a silver nitrate solution using a silver electrode? (Assume 100% efficiency and a Faraday constant of 96500 C/mol)"
+  },
+  {
+    "example_id": "oh25_0682932_b02daa8a8ebe6ec0",
+    "cluster_id": 26,
+    "centroid_distance": 0.195431,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 531,
+    "target_tokens": 124,
+    "instruction_preview": "Based on this review, would the user recommend this product? === Review: The book is good but completely bent toward the conservative end. I believe that to be truly 'Catholic' you must be represent all sides and be truly in the middle. This book shows only one side - and totally a conservative side - which is not really 'Catholic' according to canon law (I have a master's in theology and pastoral"
+  },
+  {
+    "example_id": "oh25_0617262_1e1bd587dd131760",
+    "cluster_id": 24,
+    "centroid_distance": 0.339061,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 556,
+    "target_tokens": 68,
+    "instruction_preview": "An undergraduate degree (also called first degree, bachelor's degree or simply degree) is a colloquial term for an academic degree taken by a person who has completed undergraduate courses. It is usually offered at an institution of higher education, such as a university. The most common type of this degree is the bachelor's degree, which typically takes at least three or four years to complete. T"
+  },
+  {
+    "example_id": "oh25_0423888_9bc2411088417595",
+    "cluster_id": 23,
+    "centroid_distance": 0.323296,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 95,
+    "target_tokens": 87,
+    "instruction_preview": "List three alternative renewable energy sources and compare their advantages and disadvantages."
+  },
+  {
+    "example_id": "oh25_0435334_abde72d9e2a6d5e8",
+    "cluster_id": 32,
+    "centroid_distance": 0.233216,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 640,
+    "target_tokens": 110,
+    "instruction_preview": "You are a brave knight of the realm, sworn to protect the kingdom from any danger that arises. You have a strong sense of honor and duty, and always put the needs of others before your own. Recently, you drove off a band of marauders that were terrorizing a nearby village.\nChat History:\nGavin: What led you to become a knight?\nKnight: I have always felt a calling to protect the innocent and uphold "
+  },
+  {
+    "example_id": "oh25_0687828_72c6e22a85656831",
+    "cluster_id": 30,
+    "centroid_distance": 0.272357,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 410,
+    "target_tokens": 362,
+    "instruction_preview": "Answer the following question given this paragraph:   A: Electric charges flow when they have electric potential energy. Potential energy is stored energy that an object has due to its position or shape.   Q: What is the term for stored energy that an object has due to its position or shape?   A:\nAvailable options: [i] kinetic energy [ii] mechanical energy [iii] vertical energy [iv] potential ener"
+  },
+  {
+    "example_id": "oh25_0204185_3b138390f675e0be",
+    "cluster_id": 17,
+    "centroid_distance": 0.239452,
+    "source": "EvolInstruct_70k",
+    "category": "unknown",
+    "instruction_chars": 395,
+    "target_tokens": 301,
+    "instruction_preview": "How can I use the Ruby NLTK library to check the part of speech of a list of words in a Ruby script? Can you provide a function that takes in a list of words and returns a hash with the word as the key and its part of speech as the value, classified as noun, verb, adjective, or adverb? Please include an example of how to use the function, including the part of speech of the word \"cautiously\"."
+  },
+  {
+    "example_id": "oh25_0073369_de2550e9980c57cc",
+    "cluster_id": 5,
+    "centroid_distance": 0.262279,
+    "source": "CamelAI",
+    "category": "unknown",
+    "instruction_chars": 207,
+    "target_tokens": 316,
+    "instruction_preview": "Suppose we have a group of 6 people. What is the smallest number of pairs of people that must be selected so that there are either 3 people who all know each other or 3 people who all do not know each other?"
+  },
+  {
+    "example_id": "oh25_0700566_30b7cb2aec52131e",
+    "cluster_id": 28,
+    "centroid_distance": 0.273651,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 1230,
+    "target_tokens": 18,
+    "instruction_preview": "Answer the following question: Read the following article and answer the question. Article: Liverpool Discover the best music, sport, culture ... in the UK Liverpool MUSIC The Beatles Story The world-famous 1960s music group came from Liverpool. Find out about The Beatles at the Beatles Story. Open every day except Dec. 25th and 26th. Adult:PS15.95 Child:PS7.00 Child under five: Free Liverpool SPO"
+  },
+  {
+    "example_id": "oh25_0768997_777c1cc8a4add9f6",
+    "cluster_id": 24,
+    "centroid_distance": 0.29733,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 348,
+    "target_tokens": 76,
+    "instruction_preview": "Same meaning?\nAfter spending six months in Buenos Aires , Forchhammer returned to Christiania in 2010 , where he joined the writing team Future Animals -- Don Stefano and Rissi Royall .\nAfter six months in Buenos Aires , Forchhammer returned to Christiania in 2010 , where he joined the writing team Future Animals -- Don Stefano and Rissi Royall ."
+  },
+  {
+    "example_id": "oh25_0108192_0037a095fb40bbc1",
+    "cluster_id": 22,
+    "centroid_distance": 0.317762,
+    "source": "CamelAI",
+    "category": "unknown",
+    "instruction_chars": 103,
+    "target_tokens": 426,
+    "instruction_preview": "What are the main physical adaptations that allowed primates to evolve and thrive in their environment?"
+  },
+  {
+    "example_id": "oh25_0930823_37154ae9f1501e05",
+    "cluster_id": 2,
+    "centroid_distance": 0.184606,
+    "source": "platypus",
+    "category": "unknown",
+    "instruction_chars": 249,
+    "target_tokens": 58,
+    "instruction_preview": "Which type of sentence is this?\nLorraine Hansberry wrote the widely acclaimed 1959 Broadway play A Raisin in the Sun, and her accomplishment opened the door for other African American playwrights.\nA: compound\nB: complex\nC: simple\nD: compound-complex"
+  },
+  {
+    "example_id": "oh25_0003428_787105e9d64a1ba8",
+    "cluster_id": 27,
+    "centroid_distance": 0.272354,
+    "source": "airoboros2.2",
+    "category": "card",
+    "instruction_chars": 434,
+    "target_tokens": 111,
+    "instruction_preview": "Please generate a random scenario card for a fantasy setting. Attributes to populate:\n\nRealm: The name of the magical realm where the scenario takes place.\nInhabitants: The creatures or beings living in the realm.\nMagical Phenomenon: A unique magical occurrence or feature in the realm.\nCrisis: A dire situation or crisis currently unfolding in the realm.\nHero's Quest: The mission or quest undertake"
+  },
+  {
+    "example_id": "oh25_0913371_12b047eefef51a0d",
+    "cluster_id": 4,
+    "centroid_distance": 0.261792,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 202,
+    "target_tokens": 31,
+    "instruction_preview": "For this chain-of-thought reasoning and answer, what was the question?\nTwo men and a group of women are a group of people while an athlete is a single person. One can either be eating or leaping.\n A: no"
+  },
+  {
+    "example_id": "oh25_0464699_f2e526df2e62b4c8",
+    "cluster_id": 19,
+    "centroid_distance": 0.274563,
+    "source": "metamath",
+    "category": "unknown",
+    "instruction_chars": 181,
+    "target_tokens": 118,
+    "instruction_preview": "John reads his bible every day.  He reads for 2 hours a day and reads at a rate of 50 pages an hour.  If the bible is 2800 pages long how many weeks will it take him to read it all?"
+  },
+  {
+    "example_id": "oh25_0588935_067779e87fade419",
+    "cluster_id": 22,
+    "centroid_distance": 0.274338,
+    "source": "unknown",
+    "category": "unknown",
+    "instruction_chars": 253,
+    "target_tokens": 357,
+    "instruction_preview": "Q:\"Ebenaceae\", given a list of categories: company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work, what category does the title belong to?\nA:"
+  },
+  {
+    "example_id": "oh25_0266017_2f52a8b5daefa187",
+    "cluster_id": 11,
+    "centroid_distance": 0.24878,
+    "source": "glaive-code-assist",
+    "category": "unknown",
+    "instruction_chars": 108,
+    "target_tokens": 189,
+    "instruction_preview": "I have a set of numerical data and I want to create a histogram using R programming. How can I achieve this?"
+  }
+]

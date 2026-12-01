@@ -1,0 +1,113 @@
+{
+  "experiment_name": "emeans-openhermes-pilot-v3",
+  "stage": "pilot",
+  "completed_runs": [
+    "R0_base_model",
+    "pilot_cluster_balanced_seed0",
+    "pilot_random_seed0"
+  ],
+  "summary_by_strategy": {
+    "cluster_balanced": {
+      "num_runs": 1,
+      "seeds": [
+        0
+      ],
+      "overall_nll_per_seed": [
+        0.999876
+      ],
+      "overall_nll_mean": 0.999876,
+      "overall_nll_std": 0.0,
+      "macro_nll_per_seed": [
+        0.913663
+      ],
+      "macro_nll_mean": 0.913663,
+      "macro_nll_std": 0.0
+    },
+    "random": {
+      "num_runs": 1,
+      "seeds": [
+        0
+      ],
+      "overall_nll_per_seed": [
+        1.006235
+      ],
+      "overall_nll_mean": 1.006235,
+      "overall_nll_std": 0.0,
+      "macro_nll_per_seed": [
+        0.914513
+      ],
+      "macro_nll_mean": 0.914513,
+      "macro_nll_std": 0.0
+    },
+    "R0_base": {
+      "num_runs": 1,
+      "seeds": [
+        null
+      ],
+      "overall_nll_per_seed": [
+        1.070453
+      ],
+      "overall_nll_mean": 1.070453,
+      "overall_nll_std": 0.0,
+      "macro_nll_per_seed": [
+        0.986244
+      ],
+      "macro_nll_mean": 0.986244,
+      "macro_nll_std": 0.0
+    }
+  },
+  "paired_comparisons": {
+    "cluster_balanced_vs_random": {
+      "seed_0": {
+        "n_examples": 1500,
+        "n_resamples": 1000,
+        "confidence_level": 0.95,
+        "bootstrap_seed": 2026,
+        "uncertainty_scope": "evaluation_set_noise_only",
+        "overall_nll_diff": {
+          "point": -0.006359,
+          "ci_low": -0.007748,
+          "ci_high": -0.005138,
+          "excludes_zero": true,
+          "is_negative_and_excludes_zero": true
+        },
+        "macro_nll_diff": {
+          "point": -0.00085,
+          "ci_low": -0.00275,
+          "ci_high": 0.000916,
+          "excludes_zero": false,
+          "is_negative_and_excludes_zero": false,
+          "num_sufficient_sources": 8
+        }
+      }
+    },
+    "diversity_aware_vs_random": {},
+    "diversity_aware_vs_cluster_balanced": {}
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "hypothesis": "Cluster-balanced (B) lowers macro-averaged held-out NLL vs random (A).",
+      "verdict": "inconclusive",
+      "evidence": "Mean diff=-0.0008; seed_0: -0.0008 [-0.0027, +0.0009]"
+    },
+    {
+      "id": "H2",
+      "hypothesis": "Cluster-balanced (B) does not lower overall held-out NLL vs random (A).",
+      "verdict": "not supported",
+      "evidence": "seed_0: -0.0064 [-0.0077, -0.0051]"
+    },
+    {
+      "id": "H3",
+      "hypothesis": "Diversity-aware (C) lowers macro-averaged held-out NLL vs cluster-balanced (B).",
+      "verdict": "inconclusive",
+      "evidence": "Required paired runs not completed."
+    },
+    {
+      "id": "H4",
+      "hypothesis": "Both B and C increase source coverage and unique-instruction rate vs A across all seeds.",
+      "verdict": "not supported",
+      "evidence": "s0: H_src(A=1.711, B=1.502, C=1.611), uniq(A=1.0000, B=1.0000, C=1.0000); s1: H_src(A=1.707, B=1.525, C=1.602), uniq(A=1.0000, B=1.0000, C=1.0000); s2: H_src(A=1.655, B=1.479, C=1.625), uniq(A=1.0000, B=1.0000, C=1.0000)"
+    }
+  ]
+}

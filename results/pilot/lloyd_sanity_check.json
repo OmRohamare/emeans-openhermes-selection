@@ -1,0 +1,24 @@
+{
+  "note": "Appendix sanity check only (fixed sample); not a general clustering algorithm comparison.",
+  "sample_size": 5000,
+  "k": 40,
+  "spherical": true,
+  "seed": 1234,
+  "emeans": {
+    "implementation": "faiss.contrib.e_means.QuantizedEmeans(quantizer=None,native)",
+    "nepochs": 5.0,
+    "mean_final_loss": 0.464018,
+    "empty_clusters": 0,
+    "train_time_seconds": 0.0448,
+    "total_time_seconds": 0.0456
+  },
+  "lloyd_faiss_kmeans": {
+    "implementation": "faiss.Kmeans (Lloyd baseline, CPU)",
+    "niter": 25,
+    "mean_final_loss": 0.462292,
+    "empty_clusters": 0,
+    "train_time_seconds": 0.0758,
+    "total_time_seconds": 0.0779
+  },
+  "ari_emeans_vs_lloyd": 0.521615
+}

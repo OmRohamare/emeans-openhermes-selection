@@ -1,0 +1,13 @@
+{
+  "measured_gpu": "NVIDIA GeForce RTX 2050",
+  "measured_peak_vram_gb": 1.695,
+  "measured_pilot_supervised_tokens": 24791,
+  "measured_pilot_train_seconds": 47.63,
+  "measured_supervised_tokens_per_second": 520.5,
+  "avg_target_tokens_per_example": 205.89,
+  "estimated_main_150k_pool_target_tokens": 30882880,
+  "estimated_main_single_run_target_tokens_15pct": 4632432,
+  "estimated_total_main_plus_r1_train_tokens": 55589184,
+  "estimated_hours_on_measured_gpu": 29.66,
+  "note": "Extrapolation assumes linear scaling with supervised tokens on the measured GPU; Colab A100 (40/80GB) or H100 with batch_size=4 is typically 6x-15x faster than a 4GB laptop GPU."
+}

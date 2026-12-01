@@ -1,0 +1,16 @@
+{
+  "threshold": 0.95,
+  "candidates_before": 10000,
+  "removed_semantic_near_duplicates": 38,
+  "candidates_after": 9962,
+  "removed_fraction": 0.0038,
+  "max_similarity_kept": 0.9493899345397949,
+  "max_similarity_removed": 0.9999998211860657,
+  "similarity_quantiles_all": {
+    "p50": 0.7300491034984589,
+    "p90": 0.8235487997531891,
+    "p95": 0.8583123505115507,
+    "p99": 0.9234071749448777
+  },
+  "candidates_clean_fingerprint": "f26116b85a9323b0"
+}

@@ -1,0 +1,115 @@
+# Pilot Experiment Configuration (Stages 1-3 Validation)
+# Smaller pool, smaller k, and short fine-tuning budget to validate the entire pipeline
+# before freezing and launching the main experiment on Colab.
+
+experiment:
+  name: "emeans-openhermes-pilot-v3"
+  stage: "pilot"
+  output_dir: "results/pilot"
+  cache_dir: "cache/pilot"
+  mlflow_experiment_name: "emeans-openhermes-selection-pilot"
+  mlflow_tracking_uri: "sqlite:///mlflow.db"
+
+seeds:
+  dataset_split_seed: 42
+  clustering_seed: 1234
+  clustering_stability_seeds: [1234, 2345, 3456]
+  training_seeds: [0, 1, 2]
+  bootstrap_seed: 2026
+
+dataset:
+  name: "teknium/OpenHermes-2.5"
+  revision: "b82037821055c377bed0d495e72e46de3bc72e84"
+  split: "train"
+  candidate_pool_size: 10000      # Pilot pool size (10k-20k per Section 6)
+  heldout_size: 1500              # Uniformly drawn across full corpus before clustering
+  min_group_size: 30              # Lower threshold for pilot-sized held-out split
+  group_column: "source"
+  secondary_group_column: "category"
+  min_instruction_chars: 10
+  min_response_chars: 1
+  max_seq_length: 1024
+  dedup_exact_normalized: true
+  leakage_cosine_threshold: 0.95
+
+embeddings:
+  model_name: "BAAI/bge-small-en-v1.5"
+  revision: "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  dimension: 384
+  normalize_embeddings: true
+  batch_size: 128
+  use_fp16: true
+
+clustering:
+  implementation: "faiss.contrib.e_means"
+  faiss_version: "1.16.0"
+  upstream_commit: "b14b3d693161c7b1cbc5f2e398c8234b42b04c8b"
+  k: 40                           # Small k for pilot pool (mean ~250 examples/cluster)
+  nepochs: 5
+  spherical: true
+  batch_law: "auto"
+  assignment_backend: "auto"
+  compute_final_assignments: true
+  lloyd_sanity_sample_size: 5000
+  lloyd_niter: 25
+
+token_budget:
+  budget_fraction: 0.15           # 15% of pilot pool target tokens for Stage 2 selection pilot
+  r1_budget_multiplier: 3.0
+  target_token_budget: null
+  finetune_pilot_token_budget: 25000  # Short Stage 3 fine-tuning pilot budget for fast local/Colab check
+  max_seq_length: 1024
+  packing: false
+  final_example_policy: "stop_before_exceeding"
+
+selection:
+  strategies:
+    - "random"
+    - "cluster_balanced"
+    - "diversity_aware"
+  cluster_balanced:
+    quota_exponent: 0.5
+    redistribute_exhausted: true
+  diversity_aware:
+    quota_exponent: 0.5
+    redistribute_exhausted: true
+    distance_metric: "cosine"
+    centroid_distance_quantile: 0.90
+    length_quantile: 0.95
+    init_top_m_medoids: 5
+    min_trusted_per_cluster: 1
+
+model:
+  name: "Qwen/Qwen2.5-0.5B"
+  revision: "060db6499f32faf8b98477b0a26969ef7d8b9987"
+  dtype: "auto"                   # Uses bf16 on Ampere+ GPUs, fp16/fp32 on older local GPUs (e.g., Turing RTX 2050)
+  use_4bit_qlora: false
+  gradient_checkpointing: true
+  attn_implementation: "sdpa"
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  bias: "none"
+
+training:
+  num_train_epochs: 1
+  per_device_train_batch_size: 1  # Conservative for 4GB local GPU; override to 4 on Colab A100/H100
+  gradient_accumulation_steps: 8
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  lr_scheduler_type: "cosine"
+  max_grad_norm: 1.0
+  logging_steps: 5
+  save_strategy: "epoch"
+  eval_batch_size: 1
+
+evaluation:
+  bootstrap_resamples: 1000
+  confidence_level: 0.95
+  length_buckets: [0, 64, 128, 256, 512, 1024]
+  run_ifeval: false
+  ifeval_num_samples: 100

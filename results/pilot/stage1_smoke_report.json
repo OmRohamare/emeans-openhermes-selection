@@ -1,0 +1,143 @@
+{
+  "stage": "stage1_smoke",
+  "status": "passed",
+  "config_fingerprint": "8d049d644896c264",
+  "runtime": {
+    "python_version": "3.10.8",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "in_colab": false,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 2050",
+    "gpu_vram_gb": 4.0,
+    "gpu_compute_capability": [
+      8,
+      6
+    ],
+    "bf16_supported": true,
+    "cuda_version": "12.1",
+    "packages": {
+      "torch": "2.5.1+cu121",
+      "faiss": "1.16.0",
+      "transformers": "4.46.3",
+      "datasets": "3.6.0",
+      "peft": "0.21.3",
+      "accelerate": "1.15.0",
+      "sentence_transformers": "3.3.1",
+      "mlflow": "3.18.0",
+      "sklearn": "1.7.2",
+      "scipy": "1.15.3",
+      "numpy": "1.26.4"
+    },
+    "git_commit": null
+  },
+  "tokenizer_check": {
+    "chat_template_source": "tokenizer_official",
+    "total_tokens": 45,
+    "prompt_tokens": 28,
+    "target_tokens": 17,
+    "unmasked_preview": "The derivative of x^2 with respect to x is 2x.<|im_end|>\n"
+  },
+  "embedding_smoke": {
+    "split_name": "smoke",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "dimension": 384,
+    "num_examples": 4,
+    "normalize_embeddings": true,
+    "norm_min": 0.9998297691345215,
+    "norm_max": 1.0004819631576538,
+    "device": "cuda",
+    "batch_size": 128,
+    "use_fp16": true,
+    "elapsed_seconds": 2.948,
+    "cache_fingerprint": "9053853557b10e24",
+    "cache_file": "embeddings_smoke_9053853557b10e24.npy",
+    "loaded_from_cache": false
+  },
+  "emeans_synthetic_test": {
+    "implementation": "faiss.contrib.e_means.QuantizedEmeans(quantizer=None,native)",
+    "faiss_version": "1.16.0",
+    "is_official_emeans": true,
+    "n": 2000,
+    "d": 64,
+    "k": 20,
+    "nepochs": 3.0,
+    "spherical": true,
+    "seed": 1234,
+    "train_time_seconds": 0.2852,
+    "assign_time_seconds": 0.0015,
+    "total_time_seconds": 0.2867,
+    "n_splits_revived": 0,
+    "train_vs_final_assignment_agreement": 0.964,
+    "train_vs_final_assignment_changed": 72,
+    "final_objective": 2799.978602528572,
+    "mean_final_loss": 1.3999893012642861,
+    "empty_clusters": 0,
+    "nonempty_clusters": 20,
+    "cluster_size_min_nonempty": 73,
+    "cluster_size_median": 100.5,
+    "cluster_size_mean": 100.0,
+    "cluster_size_max": 122,
+    "cluster_size_std": 12.10784869413225,
+    "centroid_distance_metric": "cosine_distance",
+    "centroid_distance_quantiles": {
+      "p10": 0.6105654299259186,
+      "p50": 0.7050943374633789,
+      "p90": 0.785463559627533,
+      "p99": 0.8367064517736434
+    },
+    "recipe": {
+      "name": "canonical_v1",
+      "batch_law": "throughput",
+      "batch_law_requested": "auto",
+      "batch_law_reason": "d > 16",
+      "batch_size": 128,
+      "batch_size_requested": null,
+      "alpha0": 0.475705925484912,
+      "alpha0_source": "step_law",
+      "nepochs": 3,
+      "steps_per_pass": 16,
+      "total_steps": 48,
+      "epoch_rows": [
+        2000,
+        2000,
+        2000
+      ],
+      "epoch_steps": [
+        16,
+        16,
+        16
+      ],
+      "tail_policy": "keep",
+      "alpha_min_factor": 0.1,
+      "check_unused_every": 5,
+      "unused_threshold": 0.1,
+      "split_epsilon": 0.0001,
+      "init_usage": 1.52587890625e-05,
+      "seed": 1234,
+      "backend": "torch",
+      "assignment_chunk_size": 1048576,
+      "assignment_backend": "native",
+      "assignment_backend_requested": "native",
+      "device": "cuda:0",
+      "centroid_chunk_size": 4096,
+      "spherical": true,
+      "assignment_score": "represented_inner_product",
+      "objective": "sum(2-2*represented_inner_product)",
+      "representation": "float32"
+    },
+    "backend_notes": [
+      "Emeans(auto) on CUDA failed: Triton assignment requires the triton package"
+    ],
+    "nondeterminism_note": "CUDA segmented-reduction / index_add_ can exhibit minor floating-point nondeterminism across runs; NumpyEmeans on CPU is deterministic for fixed thread count and seed."
+  },
+  "mlflow_recovery_check": {
+    "tracking_uri": "sqlite:///C:/Users/roham/.gemini/antigravity/scratch/emeans-openhermes-selection/mlflow.db",
+    "run_id": "597c27d5d2ad452286a21d1514ac7340",
+    "recovered_ok": true,
+    "artifacts": [
+      "mlflow_smoke_artifact.json"
+    ]
+  },
+  "openhermes_stream_valid_of_100": 100
+}

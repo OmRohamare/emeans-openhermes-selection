@@ -1,0 +1,144 @@
+# Pre-registered Main Experiment Configuration
+# DO NOT MODIFY hypotheses or decision rules after observing main-run results.
+
+experiment:
+  name: "emeans-openhermes-main-v3"
+  stage: "main"
+  output_dir: "results/main"
+  cache_dir: "cache/main"
+  mlflow_experiment_name: "emeans-openhermes-selection-main"
+  mlflow_tracking_uri: "sqlite:///mlflow.db"  # Rebased to Google Drive path in Colab
+
+# Pre-registered hypotheses (frozen before any main run)
+hypotheses:
+  H1:
+    statement: "Cluster-balanced selection (B) lowers macro-averaged (per-source) held-out loss relative to random (A)."
+    comparison: ["cluster_balanced", "random"]
+    metric: "macro_nll"
+    direction: "negative"  # B - A < 0
+    decision_rule: "Paired difference in macro NLL (B - A) is negative and its paired bootstrap 95% CI excludes zero."
+  H2:
+    statement: "Cluster-balanced selection (B) does not lower overall held-out loss relative to random (A)."
+    comparison: ["cluster_balanced", "random"]
+    metric: "overall_nll"
+    direction: "non_negative_or_ci_includes_zero"
+    decision_rule: "Paired difference in overall NLL (B - A) is >= 0, or its paired bootstrap 95% CI includes zero."
+  H3:
+    statement: "Diversity-aware selection (C) lowers macro-averaged held-out loss relative to cluster-balanced selection (B)."
+    comparison: ["diversity_aware", "cluster_balanced"]
+    metric: "macro_nll"
+    direction: "negative"  # C - B < 0
+    decision_rule: "Paired difference in macro NLL (C - B) is negative and its paired bootstrap 95% CI excludes zero."
+  H4:
+    statement: "Both cluster-based strategies (B and C) increase source coverage and unique-instruction rate relative to random (A)."
+    comparison: ["cluster_balanced_and_diversity_aware", "random"]
+    metric: "source_coverage_and_uniqueness"
+    direction: "positive_all_seeds"
+    decision_rule: "Both source coverage (entropy / active source count) and unique-instruction rate exceed random (A) across all training seeds."
+
+# Seed semantics (exact scope of every seed)
+seeds:
+  dataset_split_seed: 42          # Full-corpus permutation before held-out and candidate-pool split
+  clustering_seed: 1234           # Single fixed e-means run shared across all strategies and training seeds
+  clustering_stability_seeds: [1234, 2345, 3456]  # Separate ARI stability check (no fine-tuning)
+  training_seeds: [0, 1, 2]       # Controls: (a) A sampling, (b) B/C within-cluster sampling & ties, (c) LoRA init & batch order
+  bootstrap_seed: 2026            # Paired bootstrap over held-out examples (evaluation noise only)
+  not_captured_by_training_seeds:
+    - "clustering variance (isolated via fixed clustering_seed; quantified separately by pairwise ARI)"
+    - "held-out sampling variance (paired bootstrap measures evaluation-set noise only)"
+
+dataset:
+  name: "teknium/OpenHermes-2.5"
+  revision: "b82037821055c377bed0d495e72e46de3bc72e84"
+  split: "train"
+  candidate_pool_size: 150000     # Target 100k-200k candidate pool
+  heldout_size: 10000             # Uniformly drawn before embedding/clustering/selection
+  min_group_size: 200             # Minimum held-out examples per source for macro NLL inclusion
+  group_column: "source"          # Primary stratification/macro-NLL metadata column
+  secondary_group_column: "category"
+  min_instruction_chars: 10
+  min_response_chars: 1
+  max_seq_length: 1024            # Applied identically with Qwen2.5 tokenizer during preprocessing
+  dedup_exact_normalized: true
+  leakage_cosine_threshold: 0.95  # Remove candidates with cos_sim > 0.95 to any held-out instruction
+
+embeddings:
+  model_name: "BAAI/bge-small-en-v1.5"
+  revision: "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  dimension: 384
+  normalize_embeddings: true
+  batch_size: 512
+  use_fp16: true
+
+clustering:
+  implementation: "faiss.contrib.e_means"
+  faiss_version: "1.16.0"
+  upstream_commit: "b14b3d693161c7b1cbc5f2e398c8234b42b04c8b"
+  k: 200
+  nepochs: 5
+  spherical: true                 # Unit-norm BGE embeddings -> cosine similarity clustering
+  batch_law: "auto"
+  assignment_backend: "auto"      # Auto-selects CuTe/Triton/PyTorch/NumPy based on GPU capability
+  compute_final_assignments: true # Always call em.assign(x) for exact final-centroid labels
+  lloyd_sanity_sample_size: 25000 # Appendix sanity check: e-means vs faiss Lloyd k-means
+  lloyd_niter: 25
+
+token_budget:
+  budget_fraction: 0.15           # 15% of candidate pool total supervised target tokens
+  r1_budget_multiplier: 3.0       # R1 reference point = 3x main token budget (~45%)
+  target_token_budget: null       # Computed deterministically from candidate pool and saved to manifest
+  max_seq_length: 1024
+  packing: false
+  final_example_policy: "stop_before_exceeding"
+
+selection:
+  strategies:
+    - "random"
+    - "cluster_balanced"
+    - "diversity_aware"
+  cluster_balanced:
+    quota_exponent: 0.5           # Quota proportional to sqrt(cluster_size)
+    redistribute_exhausted: true
+  diversity_aware:
+    quota_exponent: 0.5           # Identical cluster quota rule to Strategy B
+    redistribute_exhausted: true
+    distance_metric: "cosine"     # 1 - dot(u, v) on unit-norm embeddings
+    centroid_distance_quantile: 0.90  # Trusted region: exclude top 10% farthest from centroid
+    length_quantile: 0.95             # Trusted region: exclude top 5% longest instructions
+    init_top_m_medoids: 5             # Training seed selects starting medoid among top-m closest to centroid
+    min_trusted_per_cluster: 1
+
+model:
+  name: "Qwen/Qwen2.5-0.5B"
+  revision: "060db6499f32faf8b98477b0a26969ef7d8b9987"
+  dtype: "bfloat16"               # Default bf16 LoRA (no 4-bit quantization confound on A100/H100/L4)
+  use_4bit_qlora: false
+  gradient_checkpointing: true
+  attn_implementation: "sdpa"
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  bias: "none"
+
+training:
+  num_train_epochs: 1
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 8  # Effective batch size = 32 sequences
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  lr_scheduler_type: "cosine"
+  max_grad_norm: 1.0
+  logging_steps: 20
+  save_strategy: "epoch"
+  eval_batch_size: 8
+
+evaluation:
+  bootstrap_resamples: 2000
+  confidence_level: 0.95
+  length_buckets: [0, 64, 128, 256, 512, 1024]
+  run_ifeval: true
+  ifeval_num_samples: null        # Full IFEval when lm-eval harness is available

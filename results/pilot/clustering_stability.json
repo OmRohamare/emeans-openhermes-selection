@@ -1,0 +1,33 @@
+{
+  "seeds": [
+    1234,
+    2345,
+    3456
+  ],
+  "k": 40,
+  "pairwise_ari": {
+    "seed_1234_vs_seed_2345": 0.610911,
+    "seed_1234_vs_seed_3456": 0.653742,
+    "seed_2345_vs_seed_3456": 0.642739
+  },
+  "mean_pairwise_ari": 0.635797,
+  "min_pairwise_ari": 0.610911,
+  "max_pairwise_ari": 0.653742,
+  "per_seed_summary": {
+    "1234": {
+      "mean_final_loss": 0.464298,
+      "empty_clusters": 0,
+      "total_time_seconds": 0.0336
+    },
+    "2345": {
+      "mean_final_loss": 0.465252,
+      "empty_clusters": 0,
+      "total_time_seconds": 0.0371
+    },
+    "3456": {
+      "mean_final_loss": 0.464992,
+      "empty_clusters": 0,
+      "total_time_seconds": 0.0371
+    }
+  }
+}
