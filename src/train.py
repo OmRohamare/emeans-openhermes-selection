@@ -351,6 +351,7 @@ def finetune_and_evaluate_run(
     epochs = int(tr_cfg.get("num_train_epochs", 1))
     micro_bs = int(tr_cfg.get("per_device_train_batch_size", 4))
     grad_accum = int(tr_cfg.get("gradient_accumulation_steps", 8))
+    chunk_tokens = int(tr_cfg.get("loss_chunk_tokens", 512))
     lr = float(tr_cfg.get("learning_rate", 2e-4))
     wd = float(tr_cfg.get("weight_decay", 0.01))
     warmup_ratio = float(tr_cfg.get("warmup_ratio", 0.05))
@@ -382,6 +383,8 @@ def finetune_and_evaluate_run(
     global_step = 0
     invalid_grad_count = 0
 
+    from tqdm.auto import tqdm
+
     t_train_start = time.perf_counter()
     model.train()
     optimizer.zero_grad(set_to_none=True)
@@ -390,6 +393,7 @@ def finetune_and_evaluate_run(
         order = rng.permutation(n_train).tolist()
         accum_loss_sum = 0.0
         accum_micro_steps = 0
+        pbar = tqdm(total=total_opt_steps, desc=f"{run_id_label} (ep {epoch+1}/{epochs})", unit="step")
 
         for mb_idx, start in enumerate(range(0, n_train, micro_bs)):
             batch_indices = order[start : start + micro_bs]
@@ -397,7 +401,7 @@ def finetune_and_evaluate_run(
             input_ids, attention_mask, labels = _collate_tokenized_batch(batch_items, pad_id, device)
 
             raw_loss = _forward_chunked_causal_lm_loss(
-                model, input_ids, attention_mask, labels, chunk_tokens=128
+                model, input_ids, attention_mask, labels, chunk_tokens=chunk_tokens
             )
             if not torch.isfinite(raw_loss):
                 raise RuntimeError(f"Non-finite training loss ({raw_loss.item()}) at step {global_step}")
@@ -427,6 +431,8 @@ def finetune_and_evaluate_run(
                 global_step += 1
                 step_loss = accum_loss_sum / float(accum_micro_steps)
                 grad_norms.append(grad_norm)
+                pbar.update(1)
+                pbar.set_postfix(loss=f"{step_loss:.4f}", refresh=False)
                 if global_step == 1 or global_step % logging_steps == 0 or is_last_mb:
                     loss_history.append(
                         {
@@ -439,6 +445,7 @@ def finetune_and_evaluate_run(
                     )
                 accum_loss_sum = 0.0
                 accum_micro_steps = 0
+        pbar.close()
 
     train_time = time.perf_counter() - t_train_start
     peak_mem_gb = (

@@ -245,6 +245,7 @@ def evaluate_model_on_heldout(
 
     max_seq_len = int(cfg["token_budget"]["max_seq_length"])
     bs = int(batch_size or cfg["training"].get("eval_batch_size", 4))
+    chunk_tokens = int(cfg["training"].get("loss_chunk_tokens", 512))
     min_group_size = int(cfg["dataset"]["min_group_size"])
     length_buckets = cfg["evaluation"].get("length_buckets", [0, 64, 128, 256, 512, 1024])
 
@@ -301,8 +302,8 @@ def evaluate_model_on_heldout(
                     if cnt > 0:
                         pos_idx = torch.nonzero(vm, as_tuple=False).squeeze(-1)
                         ex_nll = 0.0
-                        for c0 in range(0, cnt, 128):
-                            sl = pos_idx[c0 : c0 + 128]
+                        for c0 in range(0, cnt, chunk_tokens):
+                            sl = pos_idx[c0 : c0 + chunk_tokens]
                             tok_logits = lm_head(hidden[i, sl, :]).float()
                             tok_targets = shift_labels[i, sl]
                             ex_nll += float(F.cross_entropy(tok_logits, tok_targets, reduction="sum").item())
